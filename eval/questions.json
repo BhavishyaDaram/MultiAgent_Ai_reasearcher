@@ -1,0 +1,12 @@
+[
+  "What are the main benefits and risks of using generative AI in software engineering?",
+  "How does retrieval-augmented generation (RAG) work and when does it fail?",
+  "Compare LangChain and LlamaIndex for building LLM applications.",
+  "What is the Model Context Protocol (MCP) and why was it introduced?",
+  "What are the main techniques for reducing hallucinations in large language models?",
+  "How do vector databases differ from traditional relational databases?",
+  "What is the current state of AI agents in enterprise adoption?",
+  "Explain how LLM context windows work and the cost trade-offs of long contexts.",
+  "What are the main approaches to evaluating LLM outputs automatically?",
+  "Compare fine-tuning and prompt engineering for adapting an LLM to a domain."
+]
