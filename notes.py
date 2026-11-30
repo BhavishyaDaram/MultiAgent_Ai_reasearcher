@@ -1,4 +1,3 @@
-"""notes.py - the shared, durable memory of the agent: a list of Notes."""
 from dataclasses import dataclass
 
 

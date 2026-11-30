@@ -1,20 +1,9 @@
-"""evaluate.py - benchmark every variant on a fixed question set.
-
-    python evaluate.py --n 8 --max-urls 2                    # all variants, 8 questions
-    python evaluate.py --variants baseline,critic --n 5      # only some variants
-    python evaluate.py --report-only                         # rebuild tables from results.jsonl
-
-Results are appended to results.jsonl after EVERY run, so if you hit a rate limit or
-close the laptop you can re-run the same command and it resumes where it stopped.
-"""
 import argparse
 import hashlib
 import json
 import os
 import time
-
 import pandas as pd
-
 from agents import MODEL_NAME, judge_prompt, make_llm, parse_json_any, run_chain
 from config import Flags, variant_name
 from pipeline import run_research_pipeline

@@ -1,8 +1,3 @@
-"""tracelog.py - thread-safe JSONL event log + token / step / cost counters.
-
-Named tracelog (not trace) because Python already has a standard-library
-module called `trace`, and a local trace.py would shadow it.
-"""
 import json
 import threading
 import time
