@@ -77,6 +77,13 @@ project/
 ├── app.py
 ├── agents.py
 ├── pipeline.py
+├── config.py
+├── tracelog.py
+├── notes.py
+├── schemas.py
+├── evaluate.py
+├── smoke_test.py
+├── eval/questions.json
 ├── tools.py
 ├── requirements.txt
 ├── README.md
@@ -183,20 +190,53 @@ depend on live web search results and the LLM's response.
 
 Add screenshots of the Streamlit application here.
 
+## Agentic Extensions (Project 2)
+
+The baseline pipeline is extended with six optional components. Every variant runs from
+the same code base behind a command-line flag, so comparisons stay fair:
+
+| Flag | What it adds |
+|---|---|
+| `--planner` | A planning prompt splits the question into sub-questions; each is researched in turn; the plan may be revised **once** after the first findings. |
+| `--critic` | A critic checks the draft against the numbered notes; unsupported claims trigger targeted follow-up searches and a redraft (max 2 rounds). |
+| `--compact` | After each page is read, only a short summary stays in working memory; the full page text lives only in `trace.jsonl`. |
+| `--schema` | The final answer is a Pydantic-validated list of claims (confidence + source URLs). Validation errors are fed back to the model for up to 2 retries. |
+| `--multi` | A supervisor dispatches sub-questions to parallel researcher instances that share a URL de-duplication set; notes are merged. |
+| `--max-urls N` | Pages read per search (default 3). |
+
+```bash
+python pipeline.py "your topic"                       # baseline
+python pipeline.py "your topic" --planner --critic    # combine flags freely
+python evaluate.py --n 8 --max-urls 2                 # benchmark every variant
+python smoke_test.py                                  # offline test, no API keys needed
+```
+
+Every run appends events (searches, scrapes, LLM calls with token counts, plan, critic
+rounds, schema retries) to `trace.jsonl`.
+
+### Evaluation harness
+
+`evaluate.py` runs each variant over the questions in `eval/questions.json`, grades each
+answer with an LLM judge (correctness and citation quality, 1-5, given the evidence the
+agent collected), and records tokens, peak prompt size, steps, seconds and estimated cost.
+Results are appended to `results.jsonl` after every run, so the benchmark can be resumed.
+
+### Results
+
+> Paste the table from `results.md` here after running `python evaluate.py`.
+
+### Findings
+
+> Write 4-6 bullets after the run: which components helped, which did not, and why.
+
 ## Future Improvements
 
-The following are potential future improvements and are **not** currently
-implemented:
-
-- Comparing and synthesizing multiple sources instead of a single scraped
-  page.
-- Automatic citation extraction and inline citations in the report.
+- Expose the tools over MCP so other agents can use them.
+- Human-in-the-loop approval before tool execution.
+- Persistent memory of notes across runs.
 - Exporting the final report as a PDF.
-- Persisted research history across sessions.
 - Source credibility scoring.
-- More sophisticated multi-agent orchestration (e.g. parallel search +
-  reading of several sources).
-- Streaming agent output token-by-token instead of per-stage updates.
+- Streaming agent output token-by-token.
 
 ## Disclaimer / Limitations
 

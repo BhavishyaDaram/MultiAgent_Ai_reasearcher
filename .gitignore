@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+trace.jsonl
+runs/
+eval_runs/
+results.jsonl
+.env
+.DS_Store
