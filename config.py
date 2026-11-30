@@ -1,8 +1,6 @@
-"""config.py - feature flags, CLI parsing and cost constants shared by every module."""
 import argparse
 import os
 from dataclasses import dataclass, fields
-
 
 @dataclass
 class Flags:
@@ -36,8 +34,5 @@ def parse_cli():
                   schema=a.schema, multi=a.multi, max_urls=a.max_urls)
     return a.topic, flags
 
-
-# Used only to turn token counts into an approximate dollar figure for the results
-# table. EDIT these to the current Gemini price per 1M tokens for the model you use.
 PRICE_IN_PER_M = float(os.getenv("PRICE_IN_PER_M", "0.10"))
 PRICE_OUT_PER_M = float(os.getenv("PRICE_OUT_PER_M", "0.40"))
